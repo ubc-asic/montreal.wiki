@@ -1,0 +1,6 @@
+Coding Style Guides
+===================
+
+For RTL code in Verilog/SystemVerilog, we have adopted the https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md[lowRISC Verilog Coding Style Guide].
+
+For design verification in SystemVerilog, we have adopted the https://github.com/lowRISC/style-guides/blob/master/DVCodingStyle.md[lowRISC SystemVerilog Coding Style Guide for Design Verification].
