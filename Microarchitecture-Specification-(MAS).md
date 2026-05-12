@@ -1,0 +1,41 @@
+**Project:** RV32E Multicycle/Pipelined CPU  
+**Target:** TinyTapeout  
+**Verification:** UVM + Formal  
+**Revision:** 0.1 (Draft)  
+**Status:** Work In Progress
+
+---
+
+## Table of Contents
+
+1. [Overview](#1-overview)
+2. [ISA Summary](#2-isa-summary)
+3. [Top-Level Block Diagram](#3-top-level-block-diagram)
+4. [Memory Architecture](#4-memory-architecture)
+5. [Pipeline Architecture](#5-pipeline-architecture)
+6. [Datapath](#6-datapath)
+7. [Control Unit](#7-control-unit)
+8. [QSPI Interface](#8-qspi-interface)
+9. [Boot Sequence](#9-boot-sequence)
+10. [Verification Plan](#10-verification-plan)
+11. [Formal Verification Plan](#11-formal-verification-plan)
+12. [Area Budget](#12-area-budget)
+13. [Open Questions](#13-open-questions)
+
+---
+
+## 1. Overview
+
+This document describes the microarchitecture of a RISC-V RV32E processor targeting the [TinyTapeout](https://tinytapeout.com/) shuttle. The design is a multicycle/pipelined implementation using a modified Harvard memory architecture. Instruction memory (IMEM) is fetched via an external QSPI flash device through the [QSPI PMOD](https://store.tinytapeout.com/products/QSPI-Pmod-p716541602) connector. Data memory (DMEM) is a small on-chip SRAM. The chip is intended to be programmed and tested via the TinyTapeout carrier board's RP2040 over SPI.
+
+
+# Top-Level Block Diagram
+
+# Interfaces
+
+# Clocks
+
+# Resets
+
+# Area Budget
+
