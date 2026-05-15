@@ -20,6 +20,7 @@ As the master branch is protected, you will first have to create your own local 
 
 You can now create a PR request to merge your branch into master. If you are still working on your branch, you have the option to create a draft PR so that reviewers will not be assigned to your PR yet. You can assign reviewers, add labels (rtl/verif/etc.), assign your PR to a milestone. Once your changes pass all checkers and reviewed, your changes will be merged and the reviewer will delete that branch.
 
+---
 
 # Formal Verification 
 Formal verification exhaustively proves that hardware properties hold for **all possible inputs** up to a bounded depth. We target four sub-modules that are small enough to prove and critical enough to matter.
@@ -32,6 +33,8 @@ Proves a property holds for all reachable states, not just bounded depth. Slower
 
 
 [Gentle Intro to Formal Verification](https://www.systemverilog.io/verification/gentle-introduction-to-formal-verification/)
+
+---
 
 # Universal Verification Methodology (UVM)
 
