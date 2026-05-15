@@ -263,7 +263,7 @@ The RV32E register file contains **16 × 32-bit** general-purpose registers, `x0
 ---
 
  
-### 5.3 Internal Pipeline Registers
+### 5.2 Internal Pipeline Registers
  
 Each pipeline stage boundary has a set of registered fields. The table below lists the key fields carried in each inter-stage register. All pipeline registers are reset to a safe "NOP bubble" state on `rst_n` assertion or pipeline flush.
  
