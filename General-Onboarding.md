@@ -1,6 +1,24 @@
 This page is for new members to learn the general workflows for this project.
 
-# Pull Requests
+---
+
+# Downloading OSS CAD SUITE
+
+[Follow the instructions here to download](https://github.com/yosyshq/oss-cad-suite-build)
+
+
+
+
+
+---
+
+# Working With Pull Requests
+
+Download the following extension (if using VSC): "GitHub Pull Requests"
+
+As the master branch is protected, you will first have to create your own local branch and submit a pull request (PR) to merge your local changes into the master branch. Make sure your branch follows the following naming: <userid>/<your-feature> e.g. chat/add-reg-file
+
+You can now create a PR request to merge your branch into master. If you are still working on your branch, you have the option to create a draft PR so that reviewers will not be assigned to your PR yet. You can assign reviewers, add labels (rtl/verif/etc.), assign your PR to a milestone. Once your changes pass all checkers and reviewed, your changes will be merged and the reviewer will delete that branch.
 
 
 # Formal Verification 
