@@ -14,11 +14,26 @@ This page is for new members to learn the general workflows for this project.
 
 # Working With Pull Requests
 
-Download the following extension (if using VSC): "GitHub Pull Requests"
+## Setup
+If using Visual Studio Code, install the **GitHub Pull Requests** extension.
 
-As the master branch is protected, you will first have to create your own local branch and submit a pull request (PR) to merge your local changes into the master branch. Make sure your branch follows the following naming: <userid>/<your-feature> e.g. chat/add-reg-file
+## Creating a Branch
+Since the `master` branch is protected, you must create your own branch before making changes. Branch names should follow this convention:
 
-You can now create a PR request to merge your branch into master. If you are still working on your branch, you have the option to create a draft PR so that reviewers will not be assigned to your PR yet. You can assign reviewers, add labels (rtl/verif/etc.), assign your PR to a milestone. Once your changes pass all checkers and reviewed, your changes will be merged and the reviewer will delete that branch.
+`<userid>/<your-feature>`
+
+**Example:** `chat/add-reg-file`
+
+## Submitting a Pull Request
+Once your changes are ready, create a PR to merge your branch into `master`. When opening a PR, you can:
+
+- **Draft PR** — Mark your PR as a draft if it's still a work in progress. Reviewers will not be assigned until you mark it as ready.
+- **Reviewers** — Assign team members to review your changes.
+- **Labels** — Tag your PR with relevant labels (e.g. `rtl`, `verif`).
+- **Milestone** — Link your PR to a project milestone.
+
+## Merging
+Once all checks pass and your PR is approved, a reviewer will merge your changes into `master` and delete your branch.
 
 ---
 
