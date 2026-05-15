@@ -37,11 +37,10 @@
  
 This document describes the microarchitecture of a RISC-V RV32E processor targeting the [TinyTapeout](https://tinytapeout.com/) shuttle. The design implements the RISC-V base integer ISA in its embedded variant (RV32E), with 16 general-purpose registers and a 32-bit data path.
  
-The processor is a multicycle/pipelined implementation using a modified Harvard memory architecture. Instruction memory (IMEM) is fetched from an external QSPI flash device connected via the [QSPI PMOD](https://store.tinytapeout.com/products/QSPI-Pmod-p716541602). Data memory (DMEM) is a small on-chip SRAM. The chip is intended to be programmed and tested via the TinyTapeout carrier board's RP2040 over SPI.
+The processor is a multicycle/pipelined implementation using a modified Harvard memory architecture. Instruction memory (IMEM) is fetched from an external QSPI flash device connected via the [QSPI PMOD](https://store.tinytapeout.com/products/QSPI-Pmod-p716541602). Data memory (DMEM) is a small on-chip SRAM.
  
 **ISA:** RV32E (RV32I base, 16 registers)
-**Supported extensions:** _(TBD — Zicsr, M-extension TBD)_
-**Pipeline depth:** _(TBD — 3 or 5 stage)_
+**Pipeline depth:** 
  
 ---
  
@@ -63,7 +62,7 @@ Signal names follow the pattern: **Ref Name** = logical name used inside the RTL
  
 | Ref Signal Name | Instantiated Name | Direction | Type   | Driving Edge | Description |
 |-----------------|-------------------|-----------|--------|-------------|-------------|
-|         |            | | | ||
+|||||||
  
  
 ---
@@ -72,9 +71,8 @@ Signal names follow the pattern: **Ref Name** = logical name used inside the RTL
  
 | Ref Signal Name | Instantiated Name | Direction | Type   | Assert Level | Deassertion Edge  | Description |
 |-----------------|-------------------|-----------|--------|-------------|-------------------|-------------|
-|         |           | |   |   |  |  |
+||||||||
  
-> **Reset release timing:** `rst_n` must be deasserted synchronously with respect to `clk` after the QSPI flash power-up time has elapsed (see §4.6 Boot Sequence).
  
 ---
 
@@ -152,11 +150,8 @@ The table below covers all remaining interface signals. TinyTapeout provides 8 d
  
 | ID      | Parameter              | Target           | Notes |
 |---------|------------------------|------------------|-------|
-| `PR-001` | Clock frequency        | ≥ 25 MHz         | Limited by QSPI flash max SCK and critical path through ALU. |
-| `PR-002` | CPI (cache hit)        | TBD              | Target ≤ 5 CPI average including QSPI fetch latency. |
-| `PR-003` | QSPI clock frequency   | ≤ 50 MHz SCK     | Constrained by PMOD flash device (e.g., W25Q32). |
-| `PR-004` | QSPI fetch latency     | TBD cycles       | Dependent on flash read command used (Fast Read vs. Quad Fast Read). |
-| `PR-005` | DMEM access latency    | 1 cycle (SRAM)   | Single-cycle synchronous SRAM access assumed. |
+|||
+|||
  
 ---
  
@@ -166,15 +161,11 @@ TinyTapeout provides approximately **1000 standard cell equivalents (SCEs)** per
  
 | Block            | Estimated Area (SCE) | Notes |
 |------------------|---------------------|-------|
-| Pipeline datapath | TBD                 | ALU, forwarding mux, registers |
-| Register file (16×32) | ~200           | Implemented as flop array |
-| Control unit      | TBD                 | FSM + decode logic |
-| QSPI controller   | ~100–150            | Shift register + state machine |
-| On-chip SRAM      | TBD                 | Size to be determined by remaining budget |
-| Misc (glue, IOs)  | ~50                 | |
-| **Total**         | **≤ 1000**          | Hard limit — must fit one TinyTapeout tile |
+|||
+|||
+|||
  
-> **Area constraint:** SRAM size will be set after synthesis estimates for the remaining blocks are available. Minimum viable SRAM is 256 bytes (64 words × 32-bit).
+
  
 ---
  
@@ -182,22 +173,17 @@ TinyTapeout provides approximately **1000 standard cell equivalents (SCEs)** per
  
 ### 4.1 Pipeline Architecture
  
-The processor uses a **_(3 or 5-stage TBD)_** pipeline. The tentative 5-stage partition is:
+The processor uses a x stage pipeline...
  
 | Stage | Name       | Description |
 |-------|------------|-------------|
-| IF    | Fetch      | Issue QSPI read; update PC. Stall on QSPI latency. |
-| ID    | Decode     | Decode instruction; read register file; generate immediates. |
-| EX    | Execute    | ALU operation; branch/jump target computation; address generation. |
-| MEM   | Memory     | DMEM read/write; load data alignment. |
-| WB    | Writeback  | Write result to register file. |
+|||
+|||
+|||
+|||
  
 **Hazard handling:**
- 
-- **Data hazards:** Full forwarding from EX/MEM and MEM/WB stages to EX stage. Load-use hazard requires 1-cycle stall.
-- **Control hazards:** Flush on taken branch (1–2 cycle penalty, TBD). Branch resolved in EX stage.
-- **Structural hazards:** QSPI fetch stalls the entire pipeline via a stall signal from the IF stage.
-> **Multicycle option:** If area permits, a multicycle (non-pipelined) implementation of the execute stage may be used for multiply (if M-extension is added). TBD.
+
  
 ---
  
@@ -205,12 +191,7 @@ The processor uses a **_(3 or 5-stage TBD)_** pipeline. The tentative 5-stage pa
  
 The datapath implements:
  
-- **ALU:** Supports ADD, SUB, AND, OR, XOR, SLL, SRL, SRA, SLT, SLTU. Single-cycle combinational.
-- **Immediate generator:** Sign-extends and reorders immediate bits for all RV32E immediate formats (I, S, B, U, J).
-- **Branch comparator:** Evaluates BEQ, BNE, BLT, BLTU, BGE, BGEU. Implemented as a separate combinational block fed directly from register file outputs (before EX stage) to minimize taken-branch penalty.
-- **PC logic:** Supports PC+4 (sequential), PC+imm (branch/JAL), rs1+imm (JALR).
-- **Forwarding unit:** Detects RAW hazards and selects correct operand source for EX stage MUXes.
-- **Hazard unit:** Generates stall and flush control signals.
+[specify modules]
 ---
  
 ### 4.3 Control Unit
