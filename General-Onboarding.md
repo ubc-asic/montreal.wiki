@@ -2,12 +2,21 @@ This page is for new members to learn the general workflows for this project.
 
 ---
 
-# Downloading OSS CAD SUITE
+# Setting Up OSS CAD Suite
 
-[Follow the instructions here to download](https://github.com/yosyshq/oss-cad-suite-build)
+## Installation
+Follow the [official instructions](https://github.com/yosyshq/oss-cad-suite-build) to download OSS CAD Suite.
 
+Install it to `C:\Users\<user>\Documents\oss-cad-suite\` or any directory with easy access.
 
+## Activating the Environment
+Once installed, activate the OSS CAD Suite environment in VSCode's terminal (PowerShell):
 
+```powershell
+. ~\Documents\oss-cad-suite\environment.ps1
+```
+
+You now have access to tools for RTL synthesis, waveform generation, UVM simulation, and formal verification.
 
 
 ---
