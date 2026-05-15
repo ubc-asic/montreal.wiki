@@ -27,8 +27,7 @@
    - [Boot Sequence](#46-boot-sequence)
 5. [Registers](#5-registers)
    - [Register File](#51-register-file)
-   - [Control and Status Registers (CSRs)](#52-control-and-status-registers-csrs)
-   - [Internal Pipeline Registers](#53-internal-pipeline-registers)
+   - [Internal Pipeline Registers](#52-internal-pipeline-registers)
 6. [Verification Plan](#6-verification-plan)
 7. [Open Questions](#7-open-questions)
 ---
