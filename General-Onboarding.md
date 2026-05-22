@@ -1,15 +1,18 @@
 This page is for new members to learn the general workflows for this project.
 
----
+Setting Up OSS CAD Suite
+========================
 
-# Setting Up OSS CAD Suite
+Installation
+------------
 
-## Installation
 Follow the [official instructions](https://github.com/yosyshq/oss-cad-suite-build) to download OSS CAD Suite.
 
 Install it to `C:\Users\<user>\Documents\oss-cad-suite\` or any directory with easy access.
 
-## Activating the Environment
+Activating the Environment
+--------------------------
+
 Once installed, activate the OSS CAD Suite environment in VSCode's terminal (PowerShell):
 
 ```powershell
@@ -18,22 +21,26 @@ Once installed, activate the OSS CAD Suite environment in VSCode's terminal (Pow
 
 You now have access to tools for RTL synthesis, waveform generation, UVM simulation, and formal verification.
 
+Working With Pull Requests
+==========================
 
----
+Setup
+-----
 
-# Working With Pull Requests
-
-## Setup
 If using Visual Studio Code, install the **GitHub Pull Requests** extension.
 
-## Creating a Branch
+Creating a Branch
+-----------------
+
 Since the `master` branch is protected, you must create your own branch before making changes. Branch names should follow this convention:
 
 `<userid>/<your-feature>`
 
 **Example:** `chat/add-reg-file`
 
-## Submitting a Pull Request
+Submitting a Pull Request
+-------------------------
+
 Once your changes are ready, create a PR to merge your branch into `master`. When opening a PR, you can:
 
 - **Draft PR** — Mark your PR as a draft if it's still a work in progress. Reviewers will not be assigned until you mark it as ready.
@@ -41,17 +48,20 @@ Once your changes are ready, create a PR to merge your branch into `master`. Whe
 - **Labels** — Tag your PR with relevant labels (e.g. `rtl`, `verif`).
 - **Milestone** — Link your PR to a project milestone.
 
-## Merging
+Merging
+-------
+
 Once all checks pass and your PR is approved, a reviewer will merge your changes into `master` and delete your branch.
 
----
+Formal Verification
+===================
 
-# Formal Verification 
 Assertions are the *language* — rules about your design written in SystemVerilog. Formal verification is the *engine* that proves them.
 
 In simulation, an assertion only fires if a testbench triggers it. In formal, the solver automatically explores every possible input combination and either proves no violation exists, or gives you a counterexample waveform.
 
-### The Three Statement Types
+The Three Statement Types
+-------------------------
 
 | Statement | Purpose |
 |-----------|---------|
@@ -69,9 +79,8 @@ Proves a property holds for all reachable states, not just bounded depth. Slower
 
 **Reference:** [Gentle Intro to Formal Verification](https://www.systemverilog.io/verification/gentle-introduction-to-formal-verification/)
 
----
-
-## Toolchain
+Toolchain
+---------
 
 We use **SymbiYosys** (open-source, included in OSS CAD Suite) with the **smtbmc** engine.
 
@@ -89,9 +98,8 @@ sby -f <module>.sby
 
 **SymbiYosys reference:** https://yosyshq.readthedocs.io/projects/sby/en/latest/reference.html
 
----
-
-## File Structure
+File Structure
+--------------
 
 Each module under formal verification lives in `verif/formal/<module>/` and contains:
 
@@ -102,8 +110,6 @@ Each module under formal verification lives in `verif/formal/<module>/` and cont
 | `<module>.sby` | SymbiYosys config — specifies mode, depth, engine, and source files |
 | `README.md` | Verification plan — tracks which properties are implemented vs planned |
 
----
-
 ### Important Yosys Limitations (open-source, no Verific)
 
 The open-source version of Yosys included in OSS CAD Suite does not include the Verific frontend. This means:
@@ -112,9 +118,8 @@ The open-source version of Yosys included in OSS CAD Suite does not include the 
 - `bind` is **not supported** — use a wrapper top module (`_top_fv.sv`) that instantiates the DUT and checker explicitly
 - Internal DUT signals that are not on ports cannot be directly observed in the checker
 
----
-
-## Writing the Formal Files
+Writing the Formal Files
+------------------------
 
 Use `verif/formal/simple_alu/` as the reference implementation — it is a working end-to-end example of all three files.
 
@@ -148,9 +153,8 @@ Guidelines:
 - List all three source files under both `[script]` and `[files]`; paths in `[files]` are relative to the `.sby` file, paths in `[script]` are bare filenames
 - Point `prep -top` at the wrapper module, not the DUT
 
----
-
-## Viewing Waveforms
+Viewing Waveforms
+-----------------
 
 When BMC finds an assertion violation, a counterexample trace is written to:
 ```
@@ -170,15 +174,13 @@ gtkwave <module>_bmc/engine_0/trace.vcd
 
 In GTKWave, expand the signal tree on the left and drag signals into the waveform view to inspect the counterexample.
 
----
-
-## Tips
+Tips
+----
 
 - **Use `$past(signal)`** when asserting on registered outputs — the value you want to check was computed one cycle earlier and captured by a flip-flop
 - **Use `initial assume`** to constrain the starting state and prevent the solver from exploring unreachable garbage initial register values
 - **Use `cover` before `assert`** — first prove a condition is reachable, then assert it behaves correctly when reached
 - **SymbiYosys output directories are gitignored** — only source files (`.sv`, `.sby`) are committed
 
-
-# Universal Verification Methodology (UVM)
-
+Universal Verification Methodology (UVM)
+========================================
