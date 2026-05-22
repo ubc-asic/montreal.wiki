@@ -10,7 +10,7 @@ For design verification in SystemVerilog, we have adopted the
 Both style guides have been copied below, verbatim.
 
 <details>
-<summary>**Table of Contents**</summary>
+<summary><bold>Table of Contents</bold></summary>
 
 - [lowRISC Verilog Coding Style Guide](#lowrisc-verilog-coding-style-guide)
   - [Basics](#basics)
