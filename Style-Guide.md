@@ -9,7 +9,8 @@ For design verification in SystemVerilog, we have adopted the
 
 Both style guides have been copied below, verbatim.
 
-**Table of Contents**
+<details>
+<summary>**Table of Contents**</summary>
 
 - [lowRISC Verilog Coding Style Guide](#lowrisc-verilog-coding-style-guide)
   - [Basics](#basics)
@@ -153,6 +154,7 @@ Both style guides have been copied below, verbatim.
     - [Backdoor Force and Probe in Chip-level](#backdoor-force-and-probe-in-chip-level)
     - [Functional coverage](#functional-coverage)
   - [SystemVerilog Assertions](#systemverilog-assertions)
+</details>
 
 lowRISC Verilog Coding Style Guide
 ----------------------------------
