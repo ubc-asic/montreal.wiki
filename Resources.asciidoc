@@ -1,0 +1,6 @@
+QSPI
+----
+
+For `rtl/qspi_controller.sv`.
+
+https://onlinedocs.microchip.com/oxy/GUID-450989FA-38E4-4D68-AB61-15ADB29AD718-en-US-6/GUID-C2190631-B6F5-4CD7-B6DB-5267DC280E90_3.html
