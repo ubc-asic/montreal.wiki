@@ -6,20 +6,51 @@ Setting Up OSS CAD Suite
 Installation
 ------------
 
-Follow the [official instructions](https://github.com/yosyshq/oss-cad-suite-build) to download OSS CAD Suite.
+Follow the [official instructions](https://github.com/yosyshq/oss-cad-suite-build)
+to download OSS CAD Suite.
 
-Install it to `C:\Users\<user>\Documents\oss-cad-suite\` or any directory with easy access.
+For the rest of this section we will assume the files have been extracted to
+`<path>/oss-cad-suite` on Linux/macOS and `C:\Users\<user>\oss-cad-suite`
+on Windows.
+
+### Linux/macOS (including WSL)
+
+Add the following to `~/.profile`:
+```sh
+export PATH="$PATH:<path>/oss-cad-suite/bin"
+```
+
+For example, `export PATH="$PATH:$HOME/oss-cad-suite/bin"`.
+
+Make sure to run `source ~/.profile` or restart your terminal after
+updating `$PATH`.
 
 Activating the Environment
 --------------------------
 
-Once installed, activate the OSS CAD Suite environment in VSCode's terminal (PowerShell):
+Once installed, activate the OSS CAD Suite environment in the terminal.
 
+### Windows
+
+Powershell:
 ```powershell
-. ~\Documents\oss-cad-suite\environment.ps1
+. ~\oss-cad-suite\environment.ps1
 ```
 
-You now have access to tools for RTL synthesis, waveform generation, UVM simulation, and formal verification.
+You now have access to tools for RTL synthesis, waveform generation,
+UVM simulation, and formal verification.
+
+### Linux/macOS (including WSL)
+
+This is not needed if you already added the OSS CAD Suite binaries to `$PATH`
+in the installation section.
+
+Otherwise run the following command in your shell before invoking any
+OSS CAD Suite tools:
+```sh
+# For bash and zsh.
+source <path>/oss-cad-suite/environment
+```
 
 Working With Pull Requests
 ==========================
