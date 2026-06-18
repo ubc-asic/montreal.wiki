@@ -173,7 +173,7 @@ working end-to-end example of all three files.
 ### `<module>_fv.sv` — Checker Module
 
 The checker only **observes** DUT signals. Every port is `input logic`;
-it never drives anything. See [`verif/formal/simple_alu/simple_alu_fv.sv`](../verif/formal/simple_alu/simple_alu_fv.sv)
+it never drives anything. See [`verif/formal/simple_alu/simple_alu_fv.sv`](https://github.com/ubc-asic/superscalar-summer/tree/master/verif/formal/simple_alu/simple_alu_fv.sv)
 for a worked example.
 
 Guidelines:
@@ -190,7 +190,7 @@ Guidelines:
 
 Because `bind` is unsupported in open-source Yosys, the checker is wired to the
 DUT through an explicit wrapper. The formal tool is pointed at this wrapper as
-the top-level design. See [`verif/formal/simple_alu/simple_alu_top_fv.sv`](../verif/formal/simple_alu/simple_alu_top_fv.sv)
+the top-level design. See [`verif/formal/simple_alu/simple_alu_top_fv.sv`](https://github.com/ubc-asic/superscalar-summer/tree/master/verif/formal/simple_alu/simple_alu_top_fv.sv)
 for a worked example.
 
 Guidelines:
@@ -201,7 +201,7 @@ Guidelines:
 
 ### `<module>.sby` — SymbiYosys Config
 
-See [`verif/formal/simple_alu/simple_alu.sby`](../verif/formal/simple_alu/simple_alu.sby)
+See [`verif/formal/simple_alu/simple_alu.sby`](https://github.com/ubc-asic/superscalar-summer/tree/master/verif/formal/simple_alu/simple_alu.sby)
 for a worked example.
 
 Guidelines:
