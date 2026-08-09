@@ -30,7 +30,7 @@ REQ.QSPI.DR.1: `IFETCH_REQ` and either `DFETCH_REQ` or `DWRITE_REQ` cannot be as
 
 The datapath uses a sequential, 8-bit-at-a-time architecture. Each group of 8 bits is mentioned herein and in the source code as a 'slice'.
 
-The instructions are fetched via QSPI/QPI[^1]. Thus, a fetch will take 8 clock cycles to complete (in burst mode). By processing the operation simultaneously with the next fetch (decode, execute, and writeback stages), we can cut the cycles per instruction (CPI) in half. To further decrease combinational logic, we split the decode, execute, and writeback into 4 separate runs.
+The instructions are fetched via QSPI/QPI [[1]](#footnote-1). Thus, a fetch will take 8 clock cycles to complete (in burst mode). By processing the operation simultaneously with the next fetch (decode, execute, and writeback stages), we can cut the cycles per instruction (CPI) in half. To further decrease combinational logic, we split the decode, execute, and writeback into 4 separate runs.
 
 ## Register file
 
@@ -38,7 +38,7 @@ The register file (regfile) has two read ports and one write port. Read and writ
 
 **Verification:** formal
 
-**See also:** GH-10, GH-13, GH-14
+**See also:** [GH-10](https://github.com/ubc-asic/montreal/pull/10), [GH-13](https://github.com/ubc-asic/montreal/pull/13), [GH-14](https://github.com/ubc-asic/montreal/issues/14)
 
 > [!NOTE]
 > Read and write slices will be separated in the next version. This is done to ensure compatibility with the functional unit for shifts (SLL, SRL, SRA), set less than (SLT, SLTU), and possibly the "Zicond" extension for integer conditional operations in the future (CZERO.EQZ, CZERO.NEZ).
@@ -56,7 +56,7 @@ The read and write slice indices 'rslice' and 'wslice' are outputs that should b
 
 **Verification:** testbench
 
-**See also:** GH-16, GH-17
+**See also:** [GH-16](https://github.com/ubc-asic/montreal/pull/16), [GH-17](https://github.com/ubc-asic/montreal/pull/17)
 
 > [!IMPORTANT]
 > The cycle count 'cycle_i' must be implemented correctly. The count must start at 0 after the FU starts processing the instruction, and must increment by 1 on each subsequent clock.
@@ -65,7 +65,7 @@ The read and write slice indices 'rslice' and 'wslice' are outputs that should b
 
 The arithmetic logic unit (ALU) handles the ADD, SUB, XOR, OR, AND, SLT, and SLTU operations (including their respective R-type and I-type instructions).
 
-**See also:** GH-16
+**See also:** [GH-16](https://github.com/ubc-asic/montreal/pull/16)
 
 > [!NOTE]
 > SLT and SLTU are currently not implemented.
@@ -74,13 +74,15 @@ The arithmetic logic unit (ALU) handles the ADD, SUB, XOR, OR, AND, SLT, and SLT
 
 The shifter handles the SLL, SRL, and SRA operations (including their respective R-type and I-type instructions).
 
-For more details of the shifter algorithm, see merge request GH-17 for pseudocode and an activity diagram.
+For more details of the shifter algorithm, see merge request [GH-17](https://github.com/ubc-asic/montreal/pull/17) for pseudocode and an activity diagram.
 
 **The following is handled by the functional unit:**
 SLL takes 4 clock cycles to complete; SRL and SRA take 5 clock cycles. For the right shifts, the first cycle will fetch slice 0 from the datapath (regfile or immediate register), since the shift amount (shamt) is stored in the least significant slice (bits 4:0). After shamt is latched, the shift is performed starting at the most significant slice (slice 3).
 
 **Verification:** testbench
 
-**See also:** GH-17
+**See also:** [GH-17](https://github.com/ubc-asic/montreal/pull/17)
 
-[^1]: QSPI uses one line for commands and addresses, and four lines for data; QPI uses four lines for commands, addresses, and data.
+***
+
+<a name="footnote-1">[1]</a>: QSPI uses one line for commands and addresses, and four lines for data; QPI uses four lines for commands, addresses, and data.
