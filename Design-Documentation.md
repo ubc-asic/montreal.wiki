@@ -11,10 +11,10 @@
 
 ### I/O BLOCK
 
-| Module          | Author               | Last updated  | Comments |
-| :-------------- | :------------------- | :------------ | :------- |
-| QSPI Controller | Chathil Rajamanthree | 8 August 2026 |          |
-| UART Controller | Pouya Hatami         |               |          |
+| Module          | Author               | Last updated  | Comments        |
+| :-------------- | :------------------- | :------------ | :-------------- |
+| QSPI Controller | Chathil Rajamanthree | 8 August 2026 | Working on FSM  |
+| UART Controller | Pouya Hatami         |               |                 |
 
 
 ## QSPI Controller
