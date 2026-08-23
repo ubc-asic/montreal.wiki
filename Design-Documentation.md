@@ -2,12 +2,13 @@
 
 ### Functional RISCV-V CORE
 
-| Module        | Author           | Last updated           | Comments                              |
-| :------------ | :--------------- | :--------------------- | :------------------------------------ |
-| Register File | Warrick Lo       | 18 June 2026 (v0.1.1)  | Separating R/W slice indices in v0.2. |
-| ALU           | Dariell Sugiaman | 22 June 2026 (v0.1a)   | SLT/SLTU left unimplemented.          |
-| Shifter       | Warrick Lo       | 8 August 2026 (v0.1.0) |                                       |
-| Control Unit  | Rishi Singh      |                        |                                       |
+| Module          | Author           | Last updated            | Comments |
+| :-------------- | :--------------- | :---------------------- | :------- |
+| Register File   | Warrick Lo       | 11 August 2026 (v0.3.1) |          |
+| Functional Unit | Warrick Lo       | 11 August 2026 (v0.1.1) |          |
+| ALU             | Dariell Sugiaman | 08 August 2026 (v0.1.2) |          |
+| Shifter         | Warrick Lo       | 08 August 2026 (v0.1.1) |          |
+| Control Unit    | Rishi Singh      |                         |          |
 
 ### I/O BLOCK
 
