@@ -8,14 +8,15 @@
 | Functional Unit | Warrick Lo       | 11 August 2026 (v0.1.1) |          |
 | ALU             | Dariell Sugiaman | 08 August 2026 (v0.1.2) |          |
 | Shifter         | Warrick Lo       | 08 August 2026 (v0.1.1) |          |
+| Load/Store Unit | Warrick Lo       |                         |          |
 | Control Unit    | Rishi Singh      |                         |          |
 
 ### I/O BLOCK
 
-| Module          | Author               | Last updated   | Comments        |
-| :-------------- | :------------------- | :------------  | :-------------- |
+| Module          | Author               | Last updated   | Comments                      |
+| :-------------- | :------------------- | :------------  | :---------------------------- |
 | QSPI Controller | Chathil Rajamanthree | 24 August 2026 | RTL in progress. Updated FSM. |
-| UART Controller | Pouya Hatami         |                |                 |
+| UART Controller | Pouya Hatami         |                |                               |
 
 ## Datapath
 
@@ -40,6 +41,12 @@ The register file (regfile) has two read ports and one write port. Read and writ
 > Version 0.3 does **NOT** have backwards compatibility with versions 0.1 and 0.2.
 
 ## Functional unit
+
+> [!WARNING]
+> The functional unit **WILL BE RENAMED** to the integer execution unit (IEU) in the next version.
+
+> [!WARNING]
+> Be advised: version 0.2 will undergo heavy refactoring of the code.
 
 **Specification:** [MAS-FU v0.1](https://ubc-asic.github.io/montreal/uarch/fu.html)
 
