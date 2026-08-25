@@ -12,10 +12,10 @@
 
 ### I/O BLOCK
 
-| Module          | Author               | Last updated  | Comments        |
-| :-------------- | :------------------- | :------------ | :-------------- |
-| QSPI Controller | Chathil Rajamanthree | 8 August 2026 | Working on FSM  |
-| UART Controller | Pouya Hatami         |               |                 |
+| Module          | Author               | Last updated   | Comments        |
+| :-------------- | :------------------- | :------------  | :-------------- |
+| QSPI Controller | Chathil Rajamanthree | 24 August 2026 | RTL in progress. Updated FSM. |
+| UART Controller | Pouya Hatami         |                |                 |
 
 ## Datapath
 
@@ -81,10 +81,42 @@ SLL takes 4 clock cycles to complete; SRL and SRA take 5 clock cycles. For the r
 
 ## QSPI Controller
 
-<img width="4000" height="400" alt="image" src="https://github.com/user-attachments/assets/712c3035-7e04-4e8f-96bf-5fa5c877e87d" />
+> [!CAUTION]
+> RTL IN PROGRESS. FSM SUBJECT TO CHANGE.
+
+### Overview
+
+`qspi_controller` is a dedicated FSM that serialises instruction fetch and data memory accesses from the core datapath over a shared QSPI PMOD interface (one FLASH device for IMEM, two RAM devices for DMEM). It exposes a simple req/ack handshake to the controlling module and multiplexes both memory ports onto a single physical QSPI bus, since only one transaction can be in flight on the bus at a time.
+
+
+<img width="4000" height="380" alt="image" src="https://github.com/user-attachments/assets/27f9ee8c-8647-4371-8bf8-e894aeb0907a" />
 
 Instruction Fetch state of the control unit is expected to assert `IFETCH_REQ`.
 Memory Decode state state asserts `DFETCH_REQ`/`DWRITE_REQ`.
+
+| State   | Purpose                                             | Advances to `next_state` when |
+|---------|------------------------------------------------------|--------------------------------|
+| `INIT`  | Power-on / reset init sequence for the QSPI device.   | `init_done` |
+| `IDLE`  | Waiting for a request.                                | `ifetch_req_in \|\| dmem_req_in` → `CMD` |
+| `CMD`   | Shifts out the 8-bit command byte, nibble at a time (2 cycles). | `cmd_done` → `ADDR` |
+| `ADDR`  | Shifts out the address (IMEM or DMEM, depending on `req_q.xact`), nibble at a time. | `addr_done` → `DUMMY` |
+| `DUMMY` | Dummy/turnaround cycles required by the flash/RAM device before data phase. | `dummy_done` → `RX` (ifetch or load) or `TX` (store) |
+| `RX`    | Shifts in read data (ifetch or load).                 | `rx_done` → `DONE` |
+| `TX`    | Shifts out write data (store).                        | `tx_done` → `DONE` |
+| `DONE`  | Transaction complete; one-cycle pulse state.          | unconditional → `IDLE` |
+
+#### Transaction (`xact_t`) types
+
+| Enum          | Trigger                          | Command byte (`config_pkg`) |
+|----------------|-----------------------------------|-------------------------------|
+| `XACT_IFETCH`  | `ifetch_req_in`                   | `IFETCH_CMD` = `8'hEB` (quad I/O fast read) |
+| `XACT_DREAD`   | `dmem_req_in && !dmem_we_in`      | `DREAD_CMD` = `8'h0B` (fast read) |
+| `XACT_DWRITE`  | `dmem_req_in && dmem_we_in`       | `DWRITE_CMD` = `8'h38` (quad write) |
+
+On entry to `CMD`, the request is latched into `req_q` (transaction type,
+address, write data, command byte), giving the rest of the FSM a stable
+view of the transaction for its duration.
+
 
 REQ.QSPI.DR.1: `IFETCH_REQ` and either `DFETCH_REQ` or `DWRITE_REQ` cannot be asserted in the same cycle — should be a control unit DR.
 
