@@ -32,42 +32,42 @@ The following is the proposed address space (32 bits wide) for Montréal.
     <th>Notes</th>
   </tr>
   <tr>
-    <td>0x0000_0000</td>
-    <td>0x00FF_FFFF</td>
+    <td><code>0x0000_0000</code></td>
+    <td><code>0x00FF_FFFF</code></td>
     <td>QSPI flash</td>
     <td rowspan="2">Off-chip non-volatile memory</td>
   </tr>
   <tr>
-    <td>0x0100_0000</td>
-    <td>0x1FFF_FFFF</td>
-    <td>**Reserved**</td>
+    <td><code>0x0100_0000</code></td>
+    <td><code>0x1FFF_FFFF</code></td>
+    <td><strong>Reserved</strong></td>
   </tr>
   <tr>
-    <td>0x2000_0000</td>
-    <td>0x207F_FFFF</td>
+    <td><code>0x2000_0000</code></td>
+    <td><code>0x207F_FFFF</code></td>
     <td>QSPI PSRAM 0</td>
     <td rowspan="3">Off-chip volatile memory</td>
   </tr>
   <tr>
-    <td>0x2080_0000</td>
-    <td>0x20FF_FFFF</td>
+    <td><code>0x2080_0000</code></td>
+    <td><code>0x20FF_FFFF</code></td>
     <td>QSPI PSRAM 1</td>
   </tr>
   <tr>
-    <td>0x2100_0000</td>
-    <td>0x3FFF_FFFF</td>
-    <td>**Reserved**</td>
+    <td><code>0x2100_0000</code></td>
+    <td><code>0x3FFF_FFFF</code></td>
+    <td><strong>Reserved</strong></td>
   </tr>
   <tr>
-    <td>0x4000_0000</td>
-    <td>0x4000_0FFF</td>
+    <td><code>0x4000_0000</code></td>
+    <td><code>0x4000_0FFF</code></td>
     <td>UART 0</td>
     <td rowspan="2">On-chip peripherals</td>
   </tr>
   <tr>
-    <td>0x4000_1000</td>
-    <td>0xFFFF_FFFF</td>
-    <td>**Reserved**</td>
+    <td><code>0x4000_1000</code></td>
+    <td><code>0xFFFF_FFFF</code></td>
+    <td><strong>Reserved</strong></td>
   </tr>
 </table>
 
