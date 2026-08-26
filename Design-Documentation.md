@@ -5,7 +5,7 @@ We co-designed the Montréal SoC architecture to address the SPI memory bottlene
 ### Functional RISCV-V CORE
 
 | Module          | Author           | Last updated            | Comments |
-| :-------------- | :--------------- | :---------------------- | :------- |
+| --------------- | ---------------- | ----------------------- | -------- |
 | Register File   | Warrick Lo       | 11 August 2026 (v0.3.1) |          |
 | Functional Unit | Warrick Lo       | 11 August 2026 (v0.1.1) |          |
 | ALU             | Dariell Sugiaman | 08 August 2026 (v0.1.2) |          |
@@ -16,9 +16,63 @@ We co-designed the Montréal SoC architecture to address the SPI memory bottlene
 ### I/O BLOCK
 
 | Module          | Author               | Last updated   | Comments                      |
-| :-------------- | :------------------- | :------------  | :---------------------------- |
+| --------------- | -------------------- | -------------  | ----------------------------- |
 | QSPI Controller | Chathil Rajamanthree | 24 August 2026 | RTL in progress. Updated FSM. |
 | UART Controller | Pouya Hatami         |                |                               |
+
+## Memory map
+
+The following is the proposed address space (32 bits wide) for Montréal.
+
+<table>
+  <tr>
+    <th>Start</th>
+    <th>End</th>
+    <th>Description</th>
+    <th>Notes</th>
+  </tr>
+  <tr>
+    <td>0x0000_0000</td>
+    <td>0x00FF_FFFF</td>
+    <td>QSPI flash</td>
+    <td rowspan="2">Off-chip non-volatile memory</td>
+  </tr>
+  <tr>
+    <td>0x0100_0000</td>
+    <td>0x1FFF_FFFF</td>
+    <td>Reserved</td>
+  </tr>
+  <tr>
+    <td>0x2000_0000</td>
+    <td>0x207F_FFFF</td>
+    <td>QSPI PSRAM 0</td>
+    <td rowspan="3">Off-chip volatile memory</td>
+  </tr>
+  <tr>
+    <td>0x2080_0000</td>
+    <td>0x20FF_FFFF</td>
+    <td>QSPI PSRAM 1</td>
+  </tr>
+  <tr>
+    <td>0x2100_0000</td>
+    <td>0x3FFF_FFFF</td>
+    <td>Reserved</td>
+  </tr>
+  <tr>
+    <td>0x4000_0000</td>
+    <td>0x4000_0FFF</td>
+    <td>QSPI flash</td>
+    <td rowspan="2">On-chip peripherals</td>
+  </tr>
+  <tr>
+    <td>0x4000_1000</td>
+    <td>0xFFFF_FFFF</td>
+    <td>Reserved</td>
+  </tr>
+</table>
+
+> [!CAUTION]
+> Address map is **unstable** and is subject to change.
 
 ## Datapath
 
