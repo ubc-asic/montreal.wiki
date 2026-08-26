@@ -40,7 +40,7 @@ The following is the proposed address space (32 bits wide) for Montréal.
   <tr>
     <td>0x0100_0000</td>
     <td>0x1FFF_FFFF</td>
-    <td>Reserved</td>
+    <td>**Reserved**</td>
   </tr>
   <tr>
     <td>0x2000_0000</td>
@@ -56,18 +56,18 @@ The following is the proposed address space (32 bits wide) for Montréal.
   <tr>
     <td>0x2100_0000</td>
     <td>0x3FFF_FFFF</td>
-    <td>Reserved</td>
+    <td>**Reserved**</td>
   </tr>
   <tr>
     <td>0x4000_0000</td>
     <td>0x4000_0FFF</td>
-    <td>QSPI flash</td>
+    <td>UART 0</td>
     <td rowspan="2">On-chip peripherals</td>
   </tr>
   <tr>
     <td>0x4000_1000</td>
     <td>0xFFFF_FFFF</td>
-    <td>Reserved</td>
+    <td>**Reserved**</td>
   </tr>
 </table>
 
