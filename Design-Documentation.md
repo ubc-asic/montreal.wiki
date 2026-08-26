@@ -1,3 +1,5 @@
+We co-designed the Montréal SoC architecture to address the SPI memory bottleneck.
+
 ## Overview
 
 ### Functional RISCV-V CORE
@@ -34,15 +36,9 @@ The register file (regfile) has two read ports and one write port. Read and writ
 
 **See also:** [GH-10](https://github.com/ubc-asic/montreal/pull/10), [GH-13](https://github.com/ubc-asic/montreal/pull/13), [GH-14](https://github.com/ubc-asic/montreal/issues/14)
 
-> [!NOTE]
-> Read and write slices will be separated in the next version. This is done to ensure compatibility with the functional unit for shifts (SLL, SRL, SRA), set less than (SLT, SLTU), and possibly the "Zicond" extension for integer conditional operations in the future (CZERO.EQZ, CZERO.NEZ).
-
-> [!CAUTION]
-> Version 0.3 does **NOT** have backwards compatibility with versions 0.1 and 0.2.
-
 ## Functional unit
 
-> [!WARNING]
+> [!NOTE]
 > The functional unit **WILL BE RENAMED** to the integer execution unit (IEU) in the next version.
 
 > [!WARNING]
