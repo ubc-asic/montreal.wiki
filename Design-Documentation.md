@@ -18,7 +18,7 @@ We co-designed the Montréal SoC architecture to address the SPI memory bottlene
 | Module          | Author               | Last updated   | Comments                      |
 | --------------- | -------------------- | -------------  | ----------------------------- |
 | QSPI Controller | Chathil Rajamanthree | 24 August 2026 | RTL in progress. Updated FSM. |
-| UART Controller | Pouya Hatami         |                |                               |
+| UART Controller | Pouya Hatami         | 04 Sep.   2026 |                               |
 
 ## Memory map
 
