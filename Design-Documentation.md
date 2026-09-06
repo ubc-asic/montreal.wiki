@@ -11,7 +11,7 @@ We co-designed the Montréal SoC architecture to address the SPI memory bottlene
 | ALU             | Dariell Sugiaman | 08 August 2026 (v0.1.2) |          |
 | Shifter         | Warrick Lo       | 08 August 2026 (v0.1.1) |          |
 | Load/Store Unit | Warrick Lo       |                         |          |
-| Control Unit    | Rishi Singh      |                         |          |
+| Control Unit    | Colin Yeung      |                         |          |
 
 ### I/O BLOCK
 
@@ -19,6 +19,8 @@ We co-designed the Montréal SoC architecture to address the SPI memory bottlene
 | --------------- | -------------------- | -------------  | ----------------------------- |
 | QSPI Controller | Chathil Rajamanthree | 24 August 2026 | RTL in progress. Updated FSM. |
 | UART Controller | Pouya Hatami         | 04 Sep.   2026 |                               |
+| IO Bus Interconnect | Chathil Rajamanthree |  |                               |
+| Common Register bank | Chathil Rajamanthree |  |                               |
 
 ## Memory map
 
